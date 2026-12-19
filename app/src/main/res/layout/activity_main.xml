@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PANTALLA 1: BIENVENIDA -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_pantalla"
+    android:fitsSystemWindows="true"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp"
+    tools:context=".MainActivity">
+
+    <!-- Dibujo de la ruleta (vector). Gira sola: la animación se hace en MainActivity -->
+    <ImageView
+        android:id="@+id/imgRuleta"
+        android:layout_width="260dp"
+        android:layout_height="260dp"
+        android:contentDescription="@string/desc_img_ruleta"
+        android:src="@drawable/ic_ruleta" />
+
+    <!-- Título de bienvenida. Aparece con un fade desde el código -->
+    <TextView
+        android:id="@+id/tvTitulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:text="@string/titulo_bienvenida"
+        android:textColor="@color/dorado"
+        android:textSize="34sp"
+        android:textStyle="bold" />
+
+    <!-- Frase de invitación a jugar. -->
+    <TextView
+        android:id="@+id/tvSubtitulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="@string/subtitulo_bienvenida"
+        android:textColor="@color/white"
+        android:textSize="16sp" />
+
+    <!-- Botón JUGAR: abre la pantalla de apuestas. Es dorado con esquinas redondeadas (cornerRadius) -->
+    <Button
+        android:id="@+id/btnJugar"
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="36dp"
+        android:backgroundTint="@color/dorado"
+        android:padding="14dp"
+        android:text="@string/btn_jugar"
+        android:textColor="@color/felpa_oscuro"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:cornerRadius="28dp" />
+
+    <!-- Imagen de fichas (webp). Los márgenes negativos la superponen al botón y evitan que empuje el resto hacia arriba. -->
+    <ImageView
+        android:id="@+id/imgFichas"
+        android:layout_width="250dp"
+        android:layout_height="250dp"
+        android:layout_marginTop="-25dp"
+        android:layout_marginBottom="-110dp"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:src="@drawable/moneda" />
+
+</LinearLayout>

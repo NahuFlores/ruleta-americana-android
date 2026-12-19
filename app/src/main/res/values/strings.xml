@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Ruleta Americana</string>
+
+    <!-- Pantalla 1: Bienvenida -->
+    <string name="titulo_bienvenida">Ruleta Americana</string>
+    <string name="subtitulo_bienvenida">Hacé tus 3 apuestas y probá tu suerte</string>
+    <string name="btn_jugar">¡JUGAR!</string>
+    <string name="desc_img_ruleta">Dibujo de una ruleta</string>
+
+    <!-- Pantalla 2: Apuestas -->
+    <string name="ayuda_apuesta">Apostá a un número (00 al 36), a un color (rojo o negro), a la paridad (par o impar) o a una docena (1D, 2D o 3D)</string>
+    <string name="hint_apuesta">Tu apuesta</string>
+    <string name="error_apuesta">Apuesta inválida. Ingresá 00, un número del 0 al 36, rojo, negro, par, impar, 1D, 2D o 3D.</string>
+    <string name="btn_siguiente">Siguiente</string>
+
+    <!-- Pantalla 3: Resultados -->
+    <string name="titulo_resultados">Resultados</string>
+    <string name="label_numero_ganador">Número ganador</string>
+    <string name="cargando_api">Consultando el color en la API…</string>
+    <string name="btn_volver_a_jugar">Volver a jugar</string>
+    <string name="btn_finalizar">Finalizar juego</string>
+</resources>

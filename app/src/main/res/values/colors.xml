@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Colores del juego -->
+    <color name="felpa">#FF0B3D2E</color>
+    <color name="felpa_claro">#FF12604A</color>
+    <color name="felpa_oscuro">#FF062A20</color>
+    <color name="dorado">#FFD4AF37</color>
+    <color name="dorado_claro">#FFF3D77A</color>
+    <color name="ruleta_rojo">#FFC62828</color>
+    <color name="ruleta_negro">#FF1B1B1B</color>
+    <color name="ruleta_verde">#FF2E7D32</color>
+    <color name="error_rojo">#FFFF8A80</color>
+    <color name="tarjeta">#2EFFFFFF</color>
+</resources>

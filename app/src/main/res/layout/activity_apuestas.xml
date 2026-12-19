@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PANTALLA 2: APUESTAS (se pide una apuesta por vez) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_pantalla"
+    android:fitsSystemWindows="true"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp"
+    tools:context=".ApuestasActivity">
+
+    <!-- Ruleta chica decorativa arriba del título -->
+    <ImageView
+        android:id="@+id/imgRuletaApuesta"
+        android:layout_width="90dp"
+        android:layout_height="90dp"
+        android:contentDescription="@string/desc_img_ruleta"
+        android:src="@drawable/ic_ruleta" />
+
+    <!-- Título que cambia por código: Apuesta 1 de 3, 2 de 3, 3 de 3. Con tools:text se ve un ejemplo solo en el editor -->
+    <TextView
+        android:id="@+id/tvNumeroApuesta"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:textColor="@color/dorado"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        tools:text="Apuesta 1 de 3" />
+
+    <!-- Ayuda dentro de una tarjeta. El texto está en strings.xml -->
+    <TextView
+        android:id="@+id/tvAyuda"
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/bg_tarjeta"
+        android:gravity="center"
+        android:padding="16dp"
+        android:text="@string/ayuda_apuesta"
+        android:textColor="@color/white"
+        android:textSize="15sp" />
+
+    <!-- Campo donde se escribe la apuesta. El código lo lee con binding.etApuesta.text -->
+    <EditText
+        android:id="@+id/etApuesta"
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/bg_input"
+        android:gravity="center"
+        android:hint="@string/hint_apuesta"
+        android:inputType="text"
+        android:padding="14dp"
+        android:textColor="@color/black"
+        android:textColorHint="#757575"
+        android:textSize="20sp" />
+
+    <!-- Mensaje de apuesta inválida: arranca oculto (gone) y se muestra desde el código. -->
+    <TextView
+        android:id="@+id/tvError"
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:text="@string/error_apuesta"
+        android:textColor="@color/error_rojo"
+        android:textSize="14sp"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <!-- Botón que valida la apuesta. En la tercera apuesta el código cambia su texto a ¡Girar la ruleta! -->
+    <Button
+        android:id="@+id/btnSiguiente"
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:backgroundTint="@color/dorado"
+        android:padding="14dp"
+        android:text="@string/btn_siguiente"
+        android:textColor="@color/felpa_oscuro"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:cornerRadius="28dp" />
+
+</LinearLayout>

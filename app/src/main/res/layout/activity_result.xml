@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PANTALLA 3: RESULTADOS -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_pantalla"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    tools:context=".ResultActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Ruleta de la pantalla de resultados: gira mientras se consulta la API y frena al recibir la respuesta. -->
+        <ImageView
+            android:id="@+id/imgResultado"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:contentDescription="@string/desc_img_ruleta"
+            android:src="@drawable/ic_ruleta" />
+
+        <!-- Etiqueta fija: Número ganador. -->
+        <TextView
+            android:id="@+id/tvLabelNumero"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/label_numero_ganador"
+            android:textColor="@color/dorado"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <!-- Bola con el número ganador. Es un círculo (bg_bola) y el código le cambia el color de fondo. -->
+        <TextView
+            android:id="@+id/tvBola"
+            android:layout_width="130dp"
+            android:layout_height="130dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_bola"
+            android:gravity="center"
+            android:textColor="@color/white"
+            android:textSize="52sp"
+            android:textStyle="bold"
+            tools:text="7" />
+
+        <!-- ProgressBar y texto mientras se espera la respuesta de la API. -->
+        <LinearLayout
+            android:id="@+id/layoutCarga"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/tvCargando"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/cargando_api"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Mensaje de error si falla la API. Arranca oculto. -->
+        <LinearLayout
+            android:id="@+id/layoutError"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvError"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/error_rojo"
+                android:textSize="16sp"
+                tools:text="Error al conectar con la API" />
+        </LinearLayout>
+
+        <!-- Contenedor con todos los resultados. Arranca oculto y se muestra cuando la API responde bien. -->
+        <LinearLayout
+            android:id="@+id/layoutResultado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <!-- Color del número (viene de la API). -->
+            <TextView
+                android:id="@+id/tvColor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textSize="20sp"
+                tools:text="Color: ROJO" />
+
+            <!-- Paridad del número (calculada por la app). -->
+            <TextView
+                android:id="@+id/tvParidad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textSize="20sp"
+                tools:text="Paridad: impar" />
+
+            <!-- Docena del número (calculada por la app). -->
+            <TextView
+                android:id="@+id/tvDocena"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textSize="20sp"
+                tools:text="Docena: 1D" />
+
+            <!-- Comparación de la apuesta 1: ACIERTO o NO ACIERTO. Las 3 tarjetas se completan desde el código. -->
+            <TextView
+                android:id="@+id/tvApuesta1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/bg_tarjeta"
+                android:padding="14dp"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                tools:text="Apuesta 1: ROJO → ACIERTO" />
+
+            <TextView
+                android:id="@+id/tvApuesta2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_tarjeta"
+                android:padding="14dp"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                tools:text="Apuesta 2: 17 → NO ACIERTO" />
+
+            <TextView
+                android:id="@+id/tvApuesta3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_tarjeta"
+                android:padding="14dp"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                tools:text="Apuesta 3: 1D → ACIERTO" />
+
+            <!-- Mensaje final con el resumen de aciertos. -->
+            <TextView
+                android:id="@+id/tvMensajeFinal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:gravity="center"
+                android:textColor="@color/dorado"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                tools:text="¡Felicitaciones! Acertaste 2 de 3 apuestas" />
+
+        </LinearLayout>
+
+        <!-- Mensaje de despedida: arranca oculto y se muestra al tocar FINALIZAR JUEGO. El texto se pone desde el código. -->
+        <TextView
+            android:id="@+id/tvDespedida"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:gravity="center"
+            android:textColor="@color/dorado"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:text="¡Gracias por jugar!"
+            tools:visibility="gone" />
+
+        <!-- Los dos botones lado a lado: cada uno ocupa la mitad del ancho (layout_weight) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:orientation="horizontal">
+
+            <!-- Botón VOLVER A JUGAR: cierra esta pantalla y se vuelve a la bienvenida. Arranca oculto y aparece al final. -->
+            <Button
+                android:id="@+id/btnVolverAJugar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/dorado"
+                android:padding="12dp"
+                android:text="@string/btn_volver_a_jugar"
+                android:textColor="@color/felpa_oscuro"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:cornerRadius="28dp" />
+
+            <!-- Botón FINALIZAR JUEGO: muestra la despedida y cierra la app. Es solo con borde dorado para diferenciarlo del otro. -->
+            <Button
+                android:id="@+id/btnFinalizar"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:padding="12dp"
+                android:text="@string/btn_finalizar"
+                android:textColor="@color/dorado"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:cornerRadius="28dp"
+                app:strokeColor="@color/dorado"
+                app:strokeWidth="2dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
