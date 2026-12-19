@@ -40,7 +40,7 @@ fun paridadDelNumero(numero: String): String {
         numero == "00" || numero == "0" -> "sin paridad"
         // Si el resto de dividir por 2 es 0, es par
         numero.toInt() % 2 == 0 -> "par"
-        // Todo lo que queda es impar
+        // Los números que quedan son impares
         else -> "impar"
     }
 }

@@ -108,7 +108,7 @@ class ApuestasActivity : AppCompatActivity() {
         finish()
     }
 
-    // Sortea el número y pasa todo a la pantalla de resultados
+    // Sortea el número y pasa los datos a la pantalla de resultados
     // El número ganador se sortea acá y viaja junto con las 3 apuestas en el Intent
     private fun irAResultados() {
         val numeroGanador = sortearNumero()
